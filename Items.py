@@ -4,9 +4,8 @@ import random
 class weapon:
     def __init__(self, type):
         self.type = type
-    
-
-weapon_list = [weapon("Sword"), weapon("Axe"), weapon("Bow_n_quiver")]
+        self.strength = (random.randint(1,6))
+        
+weapon_list = [weapon("Sword"), weapon("Axe"), weapon("Bow n'quiver")]
 
 chosen_weapon = random.choice(weapon_list)
-print(chosen_weapon.type)
