@@ -20,4 +20,6 @@ class battle: #skapar stridsklass
         
         while self.player_health > 0 and self.enemy_health > 0:
             self.player_attacks() and self.enemy_defends()
-            self.enemy_attacks() and self.player_defends()    
+            self.enemy_attacks() and self.player_defends()
+
+

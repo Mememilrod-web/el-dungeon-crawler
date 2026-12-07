@@ -55,7 +55,7 @@ if st == ("yes"):
 
 
     while True:
-        choose=input("What would you like to do?:\n")
+        choose=input("What would you like to do?:")
         capacity=5
         if choose=="inventory":
                 Functions.print_slow("your inventory is open\n")
@@ -98,20 +98,16 @@ if st == ("yes"):
                             Functions.print_slow(" -Inventory controls-\n")
                             for a, binds in enumerate(controls, start=1):
                                 print(a, binds)
-
-
-
-
-
-
-
-
-
-
+        elif choose=="show player":
+            Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
+            for i, item in enumerate(inventory, start=1):
+                print(i, item)
+            Functions.print_slow(f" -Equipped item-\n")
+            for b, itemequipped in enumerate(handslot, start=1):
+                print(b, itemequipped)
+            Functions.print_slow(f"Name: {name}. Stats: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}\n")
 
 
 
 else:
     print("Bro don't wanna play, broGoonnt.")
-
-
