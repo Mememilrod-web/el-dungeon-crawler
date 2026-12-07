@@ -1,4 +1,5 @@
 inventory=[]
+handslot=[]
 title = """
 ████          ████   █   █  █   █   ███   █████   ███   █   █  
 █   █         █   █  █   █  ██  █  █      █      █   █  ██  █  
@@ -55,26 +56,49 @@ if st == ("yes"):
         choose=input("What would you like to do?:\n")
         capacity=5
         if choose=="inventory":
-            Functions.print_slow("you opened your inventory\n")
-            if len(inventory)==0:
-                Functions.print_slow("your inventory is currently empty\n")
-            else:
-                Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
-                for i, item in enumerate(inventory, start=1):
-                    print(i, item)
-            itemremove=input("would you like to remove a item from your inventory?")
-            if itemremove == "yes":
-                itemnumber=int(input("enter the number of item you would like to remove"))
-                if itemnumber > len(inventory):
-                    inventory.remove(itemnumber)
+                Functions.print_slow("your inventory is open\n")
+                if len(inventory)==0:
+                    Functions.print_slow("your inventory is currently empty\n")
                 else:
-                    Functions.print_slow("you dont have that item stored")
+                    Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
+                    for i, item in enumerate(inventory, start=1):
+                        print(i, item)
+                    while True:
+                        controls=input("inventory command: ")
+                        if controls=="close inventory":
+                            Functions.print_slow("you have closed your inventory \n")
+                            break
+                        elif controls=="drop item":
+                            itemnumber=(input("enter the name of item you would like to remove: "))
+                            inventory.remove(itemnumber)
+                            Functions.print_slow(f"{itemnumber} was dropped\n")
+                        elif controls=="show inventory":
+                            Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
+                            for i, item in enumerate(inventory, start=1):
+                                print(i, item)
+                        elif controls=="equip item":
+                            equip=input("enter the name of the item you want to equip")
+                            inventory.remove(equip)
+                            handslot.append(equip)
+                        elif controls=="help":
+                            controls=["close inventory - closes inventory","drop item - allows you to drop a item","show inventory - shows your inventory","help - opens this"]
+                            Functions.print_slow(" -Inventory controls-\n")
+                            for a, binds in enumerate(controls, start=1):    
+                                print(a, binds)
 
 
 
-            
-            
+
+
+
+
+
+
+
+
 
 
 else:
     print("Bro don't wanna play, broGoonnt.")
+
+

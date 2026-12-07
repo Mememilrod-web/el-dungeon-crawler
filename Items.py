@@ -6,6 +6,6 @@ class weapon:
         self.type = type
         self.strength = (random.randint(1,6))
         
-weapon_list = [weapon("Sword"), weapon("Axe"), weapon("Bow n'quiver")]
+weapon_list = [weapon("sword"), weapon("axe"), weapon("bow n'quiver"), weapon("shield"), weapon("chainmail armour"), weapon("potion o'harming")]
 
 chosen_weapon = random.choice(weapon_list)
