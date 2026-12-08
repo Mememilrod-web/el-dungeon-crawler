@@ -1,5 +1,4 @@
-inventory=["ball","rope","thing","gun","mirage 2000"]
-handslot=[]
+
 
 title = """
 ████          ████   █   █  █   █   ███   █████   ███   █   █  
@@ -13,6 +12,8 @@ title = """
 import Functions
 import random 
 import Items
+from Functions import inventory
+from Functions import handslot
 Functions.print_slow("Would you like to start? Write yes if so: \n")
 st=input()
 if st == ("yes"):
@@ -23,7 +24,6 @@ if st == ("yes"):
     strengthvalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     intellegencevalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     Functions.print_slow(f"Here are your stats, {name}: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}.\n")
-    i=0
     Functions.print_slow(f"you have recieved a {Items.chosen_weapon.type}\n")
     handslot.append(Items.chosen_weapon.type)
     handitem=handslot[0]
@@ -61,14 +61,16 @@ if st == ("yes"):
         choose=input()
         if choose=="inventory":
             Functions.open_inventory(inventory,handslot)
+        
         elif choose=="show player":
-            Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
+            Functions.print_slow(f" -Inventory: {len(inventory)}/5-\n")
             for i, item in enumerate(inventory, start=1):
                 print(i, item)
             Functions.print_slow(f" -Equipped item-\n")
-            for b, itemequipped in enumerate(handslot, start=1):
+            for b, itemequipped in enumerate(Functions.handslot, start=1):
                 print(b, itemequipped)
             Functions.print_slow(f"Name: {name}. Stats: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}\n")
+        
         elif choose=="exit":
             Functions.print_slow("are you sure?(yes/no)\n")
             exit=input()

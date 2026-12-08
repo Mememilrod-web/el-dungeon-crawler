@@ -1,4 +1,6 @@
 import time
+inventory=["ball","rope","thing","gun","mirage 2000"]
+handslot=[]
 
 def print_slow(str): #skapar ett "print_slow" kommand
   for letter in str: #för en bokstav i en string: printa bokstaven med end="" som kontrolerar vad som printas i slutet
@@ -15,8 +17,8 @@ def print_title(str):
 
 
 
-inventory = []
-handslot = []
+
+
 def open_inventory(inventory, handslot, capacity=5):
 
     def show_inventory():

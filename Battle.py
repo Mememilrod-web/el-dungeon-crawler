@@ -1,9 +1,13 @@
+
+
 import sys #gör så att du kan tala med kommando tolken direkt i python
 import random
 import time
 import math
 import enemies
-
+import Functions
+from Functions import inventory
+from Functions import handslot
 def return_order():
     return random.randint(1 ,2)
 
@@ -27,9 +31,8 @@ game_on = True
 
 while game_on:
     choice = input("Choose the following; inventory, attack, defend, exit: ")
-    if choice == "Inventory":
-        print("Opening Inventory")
-
+    if choice == "inventory":
+        Functions.open_inventory(inventory,handslot)
     elif choice == "attack":
         print("Attacking")
 
@@ -41,4 +44,4 @@ while game_on:
         break
 
     else:
-        print("That wasn't a command.")
+        print("That wasn't a valid command.")
