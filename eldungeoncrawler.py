@@ -1,5 +1,6 @@
-inventory=[]
+inventory=["ball","rope","thing","gun","mirage 2000"]
 handslot=[]
+
 title = """
 ████          ████   █   █  █   █   ███   █████   ███   █   █  
 █   █         █   █  █   █  ██  █  █      █      █   █  ██  █  
@@ -12,17 +13,20 @@ title = """
 import Functions
 import random 
 import Items
-st=input("Would you like to start? Write yes if so: ")
+Functions.print_slow("Would you like to start? Write yes if so: \n")
+st=input()
 if st == ("yes"):
     Functions.print_title(title)
-    name=input("What is your name?: ")
+    Functions.print_slow("What is your name?: \n")
+    name=input()
     healthvalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     strengthvalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     intellegencevalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     Functions.print_slow(f"Here are your stats, {name}: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}.\n")
     i=0
     Functions.print_slow(f"you have recieved a {Items.chosen_weapon.type}\n")
-    inventory.append(Items.chosen_weapon.type)
+    handslot.append(Items.chosen_weapon.type)
+    handitem=handslot[0]
     while True:
         room=random.randint(1,3)
         direction=random.randint(1,3)
@@ -53,52 +57,27 @@ if st == ("yes"):
 
 
     while True:
-        choose=input("What would you like to do?:\n")
-        capacity=5
+        Functions.print_slow("What would you like to do?: \n")
+        choose=input()
         if choose=="inventory":
-                Functions.print_slow("your inventory is open\n")
-                if len(inventory)==0:
-                    Functions.print_slow("your inventory is currently empty\n")
-                else:
-                    Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
-                    for i, item in enumerate(inventory, start=1):
-                        print(i, item)
-                    while True:
-                        controls=input("inventory command: ")
-                        if controls=="close inventory":
-                            Functions.print_slow("you have closed your inventory \n")
-                            break
-                        elif controls=="drop item":
-                            itemnumber=(input("enter the name of item you would like to remove: "))
-                            inventory.remove(itemnumber)
-                            Functions.print_slow(f"{itemnumber} was dropped\n")
-                        elif controls=="show inventory":
-                            Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
-                            for i, item in enumerate(inventory, start=1):
-                                print(i, item)
-                        elif controls=="equip item":
-                            equip=input("enter the name of the item you want to equip")
-                            inventory.remove(equip)
-                            handslot.append(equip)
-                        elif controls=="help":
-                            controls=["close inventory - closes inventory","drop item - allows you to drop a item","show inventory - shows your inventory","help - opens this"]
-                            Functions.print_slow(" -Inventory controls-\n")
-                            for a, binds in enumerate(controls, start=1):    
-                                print(a, binds)
-
-
-
-
-
-
-
-
-
-
-
+            Functions.open_inventory(inventory,handslot)
+        elif choose=="show player":
+            Functions.print_slow(f" -Inventory: {len(inventory)}/{capacity}-\n")
+            for i, item in enumerate(inventory, start=1):
+                print(i, item)
+            Functions.print_slow(f" -Equipped item-\n")
+            for b, itemequipped in enumerate(handslot, start=1):
+                print(b, itemequipped)
+            Functions.print_slow(f"Name: {name}. Stats: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}\n")
+        elif choose=="exit":
+            Functions.print_slow("are you sure?(yes/no)\n")
+            exit=input()
+            if exit=="yes":
+                Functions.print_slow("you have exited the game\n")
+                break
+            elif exit=="no":
+                Functions.print_slow("you stayed in the game\n")
 
 
 else:
     print("Bro don't wanna play, broGoonnt.")
-
-

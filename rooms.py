@@ -1,8 +1,21 @@
 # Prototype for now atleast.
+import random
+
+class weapon:
+    def __init__(self, type):
+        self.type = type
+        self.strength = (random.randint(1,6))
+        
+weapon_list = [weapon("sword"), weapon("axe"), weapon("bow n'quiver"), weapon("shield"), weapon("chainmail armour"), weapon("potion o'harming")]
+chosen_weapon = random.choice(weapon_list)
+
+
+
 
 def show_instructions():
     go = "go [direction(example: north, south, east, west)]"
     get = "get [item]"
+    print("---------------------------")
     print("Commands:")
     print(f"To move write '{go}'")
     print(f"To get an item write '{get}'")
@@ -17,15 +30,15 @@ def show_status():
 rooms = {
         "bedroom": {
                     "south": "hall",
-                    "item": "key"
+                    "item": chosen_weapon.type
         },
         "dining room": {
                     "west": "hall",
-                    "item": "monster"
+                    "item": chosen_weapon.type
         },
         "garden": {
                     "west": "kitchen",
-                    "item": "shovel"
+                    "item": chosen_weapon.type
                 },
         "hall": {
                 "south": "kitchen",
@@ -34,7 +47,7 @@ rooms = {
                 },
         "kitchen": {
                     "north": "hall",
-                    "item": "potion",
+                    "item": chosen_weapon.type,
                     "east": "garden"
                     }
         }
