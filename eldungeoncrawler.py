@@ -12,6 +12,9 @@ title = """
 import Functions
 import random 
 import Items
+import rooms
+from rooms import rum
+from rooms import currentroom
 from Functions import inventory
 from Functions import handslot
 Functions.print_slow("Would you like to start? Write yes if so: \n")
@@ -27,34 +30,32 @@ if st == ("yes"):
     Functions.print_slow(f"you have recieved a {Items.chosen_weapon.type}\n")
     handslot.append(Items.chosen_weapon.type)
     handitem=handslot[0]
-    while True:
-        room=random.randint(1,3)
-        direction=random.randint(1,3)
-        if room==1:
-                if direction==1:
-                    Functions.print_slow("there is a room to your left\n")
-                    break
-                elif direction==2:
-                    Functions.print_slow("there is a room infront of you\n")
-                    break
-                else:
-                    Functions.print_slow("there is a room to your right\n")
-                    break
-        elif room==2:
-                if direction==1:
-                    Functions.print_slow("there are rooms to your left and infront of you\n")
-                    break
-                elif direction==2:
-                    Functions.print_slow("there are rooms to your right and infront of you\n")
-                    break
-                else:
-                    Functions.print_slow("there are rooms to your left and your right\n")
-                    break
-        else:
-            Functions.print_slow("there are rooms in every direction\n")
-            break
-
-
+    # while True:
+    #     room=random.randint(1,3)
+    #     direction=random.randint(1,3)
+    #     if room==1:
+    #             if direction==1:
+    #                 Functions.print_slow("there is a room to your left\n")
+    #                 break
+    #             elif direction==2:
+    #                 Functions.print_slow("there is a room infront of you\n")
+    #                 break
+    #             else:
+    #                 Functions.print_slow("there is a room to your right\n")
+    #                 break
+    #     elif room==2:
+    #             if direction==1:
+    #                 Functions.print_slow("there are rooms to your left and infront of you\n")
+    #                 break
+    #             elif direction==2:
+    #                 Functions.print_slow("there are rooms to your right and infront of you\n")
+    #                 break
+    #             else:
+    #                 Functions.print_slow("there are rooms to your left and your right\n")
+    #                 break
+    #     else:
+    #         Functions.print_slow("there are rooms in every direction\n")
+    #         break
 
     while True:
         Functions.print_slow("What would you like to do?: \n")
@@ -63,6 +64,7 @@ if st == ("yes"):
             Functions.open_inventory(inventory,handslot)
         
         elif choose=="show player":
+            rooms.show_status
             Functions.print_slow(f" -Inventory: {len(inventory)}/5-\n")
             for i, item in enumerate(inventory, start=1):
                 print(i, item)
@@ -80,6 +82,6 @@ if st == ("yes"):
             elif exit=="no":
                 Functions.print_slow("you stayed in the game\n")
 
-
-else:
-    print("Bro don't wanna play, broGoonnt.")
+        elif choose=="rooms":
+            rooms.main(inventory,rum,currentroom)
+                

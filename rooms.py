@@ -22,12 +22,11 @@ def show_instructions():
 
 def show_status():
     print("---------------------------")
-    print(f"You are in the {currentroom}")
-    if "item" in rooms[currentroom] and rooms[currentroom]["item"]:
-        print(f"You see a {rooms[currentroom]['item']}")
+    if "item" in rum[currentroom] and rum[currentroom]["item"]:
+        print(f"You see a {rum[currentroom]['item']}")
     print("---------------------------")
 
-rooms = {
+rum = {
         "bedroom": {
                     "south": "hall",
                     "item": chosen_weapon.type
@@ -55,33 +54,35 @@ rooms = {
 currentroom = "hall"
 inventory = []
 
-print("You are in the ", currentroom)
 
 
 
-while True:
-    show_instructions()
-    show_status()
-    move = input("Enter your move: ")
-    move = move.split(" ", 1)
-    if move[0] == "go":
-        if move[1] in rooms[currentroom]:
-            currentroom = rooms[currentroom][move[1]]
-            print("You are now in the ", currentroom)
-        else:
-            print(f"You can't go {move[1]}.")
+def main(inventory,rum,currentroom):
+    while True:
+        move = input("Enter your move: ")
+        move = move.split(" ", 1)
+        if move[0] == "go":
+            if move[1] in rum[currentroom]:
+                currentroom = rum[currentroom][move[1]]
+                print("You are now in the", currentroom)
+            else:
+                print(f"You can't go {move[1]}.")
 
-    
-    if move[0] == "get":
-        if move[1] == rooms[currentroom]["item"]:
-            print(f"You have picked up a {move[1]}")
-            inventory.append(move[1])
-            rooms[currentroom]["item"] = ""
-            print("Your inventory: ", inventory)
-        else:
-            print(f"You no longer see a {move[1]} in this room.")
+        elif move == "help":
+            show_instructions()
 
-    if "key" in inventory and currentroom == "garden":
-        print("You have found the key and reached the garden. You win!")
-        break
-       
+        elif move == "status":
+            show_status()
+        
+        elif move[0] == "get":
+            if move[1] == rum[currentroom]["item"]:
+                print(f"You have picked up a {move[1]}")
+                inventory.append(move[1])
+                rum[currentroom]["item"] = ""
+                print("Your inventory: ", inventory)
+            else:
+                print(f"You no longer see a {move[1]} in this room.")
+
+        elif "key" in inventory and currentroom == "garden":
+            print("You have found the key and reached the garden. You win!")
+            break
