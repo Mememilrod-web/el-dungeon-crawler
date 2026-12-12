@@ -10,25 +10,23 @@ title = """
 █████████████████████████████████████████████████████████████
 """
 import Functions
-import random 
-import Items
-import rooms
-from rooms import rum
-from rooms import currentroom
+import random
+from Items import handitemrandom
 from Functions import inventory
 from Functions import handslot
+import rooms
+import Battle
 Functions.print_slow("Would you like to start? Write yes if so: \n")
 st=input()
 if st == ("yes"):
     Functions.print_title(title)
     Functions.print_slow("What is your name?: \n")
     name=input()
-    healthvalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     strengthvalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
     intellegencevalue=(random.randint(1,6)+random.randint(1,6)+random.randint(1,6))
-    Functions.print_slow(f"Here are your stats, {name}: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}.\n")
-    Functions.print_slow(f"you have recieved a {Items.chosen_weapon.type}\n")
-    handslot.append(Items.chosen_weapon.type)
+    Functions.print_slow(f"Here are your stats, {name}: Health: {Battle.player_health}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}.\n")
+    handslot.append(random.choice(handitemrandom))
+    Functions.print_slow(f"you have recived a {handslot[0].type}\n")
     handitem=handslot[0]
     # while True:
     #     room=random.randint(1,3)
@@ -70,8 +68,8 @@ if st == ("yes"):
                 print(i, item)
             Functions.print_slow(f" -Equipped item-\n")
             for b, itemequipped in enumerate(Functions.handslot, start=1):
-                print(b, itemequipped)
-            Functions.print_slow(f"Name: {name}. Stats: Health: {healthvalue}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}\n")
+                print(b, itemequipped.type)
+            Functions.print_slow(f"Name: {name}. Stats: Health: {Battle.player_health}. Strength: {strengthvalue}. Intelligence: {intellegencevalue}\n")
         
         elif choose=="exit":
             Functions.print_slow("are you sure?(yes/no)\n")
@@ -83,5 +81,7 @@ if st == ("yes"):
                 Functions.print_slow("you stayed in the game\n")
 
         elif choose=="rooms":
-            rooms.main(inventory,rum,currentroom)
-                
+            current_room = rooms.elroom(rooms.rum, rooms.current_room)
+
+else:
+    print("bro dont wanna play, brogoonnt")

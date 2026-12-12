@@ -1,5 +1,5 @@
 import time
-inventory=["ball","rope","thing","gun","mirage 2000"]
+inventory=["key"]
 handslot=[]
 
 def print_slow(str): #skapar ett "print_slow" kommand
@@ -27,7 +27,7 @@ def open_inventory(inventory, handslot, capacity=5):
             print(i, item)
         print_slow(f" -Equipped item-\n")
         for b, itemequipped in enumerate(handslot, start=1):
-          print(b, itemequipped)
+          print(b, itemequipped.type)
 
     help_text = ["close inventory - closes inventory",
         "drop item - allows you to drop a item",
@@ -89,6 +89,4 @@ def open_inventory(inventory, handslot, capacity=5):
 
         else:
             print_slow(f"{controls} isn't a valid command, you may input 'help' to see controls\n")
-
-
 
