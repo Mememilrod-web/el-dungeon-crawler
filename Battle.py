@@ -49,7 +49,6 @@ def battle(chosen_enemy,player_health,level):
                     break
         elif choice=="defend":
             defend=random.randint(1,2)
-            print(defend)
             Functions.print_slow("choose a number between 1-2 to defend\n")
             defendchoice=int(input())
             if defendchoice==defend:
@@ -118,7 +117,6 @@ def bossbattle(boss_enemy,player_health,level):
                     break
         elif choice=="defend":
             defend=random.randint(1,2)
-            print(defend)
             Functions.print_slow("choose a number between 1-2 to defend\n")
             defendchoice=int(input())
             if defendchoice==defend:

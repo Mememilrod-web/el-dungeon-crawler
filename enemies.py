@@ -22,3 +22,6 @@ def random_enemy():
 chosen_enemy = random.choice(enemy_list)
 
 boss_enemy=(boss_list[0])
+
+def bossbattle():
+    boss_enemy=(boss_list[0])
